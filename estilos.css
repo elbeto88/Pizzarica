@@ -43,6 +43,115 @@ body {
 	color: #ffd700;
 }
 
+
+/* ---- Carrusel ---- */
+    .carousel {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .track {
+      display: flex;
+      transition: transform 0.45s ease;
+      will-change: transform;
+    }
+
+.track img {
+      flex: 0 0 100%;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería Carrusel</title>
+  <style>
+    /* ---- Reset básico ---- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1e1e1e;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 20px;
+    }
+
+    /* ---- Carrusel ---- */
+    .carousel {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .track {
+      display: flex;
+      transition: transform 0.45s ease;
+      will-change: transform;
+    }
+
+    .track img {
+      flex: 0 0 100%;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* ---- Botones ---- */
+    .prev,
+    .next{
+		
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+
+.prev:hover,
+    .next:hover {
+      background: rgba(0, 0, 0, 0.8);
+    }
+
+    .prev:active,
+    .next:active {
+      transform: translateY(-50%) scale(0.92);
+    }
+
+    .prev { left: 12px; }
+    .next { right: 12px; }
+
 .hero {
 	position: relative;
 	min-height: 320px;
