@@ -70,26 +70,6 @@ body {
       -webkit-user-drag: none;
     }
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Galería Carrusel</title>
-  <style>
-    /* ---- Reset básico ---- */
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #1e1e1e;
-      font-family: system-ui, -apple-system, sans-serif;
-      padding: 20px;
-    }
-
     /* ---- Carrusel ---- */
     .carousel {
       position: relative;
