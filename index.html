@@ -227,34 +227,6 @@
 	</div>
 </section>
 
-<script>
-document.getElementById('pedidoForm').addEventListener('submit', function (e) {
-	e.preventDefault();
-
-	const nombre      = document.getElementById('nombre').value.trim();
-	const correo      = document.getElementById('correo').value.trim();
-	const whatsapp    = document.getElementById('whatsapp').value.trim();
-	const direccion   = document.getElementById('direccion').value.trim();
-	const descripcion = document.getElementById('descripcion').value.trim();
-	const pago        = document.getElementById('pago').value;
-	const entrega     = document.getElementById('entrega').value;
-
-	const numeroPizzeria = '522291347441';
-
-	const mensaje =
-		`*Nuevo Pedido* 🍕\n\n` +
-		`*Nombre:* ${nombre}\n` +
-		`*Correo:* ${correo}\n` +
-		`*WhatsApp:* ${whatsapp}\n` +
-		`*Dirección:* ${direccion}\n\n` +
-		`*Pizza:* ${descripcion}\n\n` +
-		`*Forma de pago:* ${pago}\n` +
-		`*Entrega:* ${entrega}`;
-
-	const url = `https://wa.me/${numeroPizzeria}?text=${encodeURIComponent(mensaje)}`;
-	window.open(url, '_blank');
-});
-</script>
 
 <footer class="footer">
 	<div class="footer-contenido">
@@ -275,7 +247,8 @@ document.getElementById('pedidoForm').addEventListener('submit', function (e) {
 		<p>&copy; 2026 Pizzería. Todos los derechos reservados.</p>
 	</div>
 </footer>
-
+	<script src="script.js"></script>
+</body>
 	
 </body>
 </html>
