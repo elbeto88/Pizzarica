@@ -1,3 +1,28 @@
+
+//caseusel
+
+
+const track = document.getElementById("track");
+    const total = track.children.length;
+    let index = 0;
+
+    // Generar los puntitos indicadores
+    const dotsContainer = document.getElementById("dots");
+    for (let i = 0; i < total; i++) {
+      const dot = document.createElement("button");
+      dot.setAttribute("aria-label", `Ir a la imagen ${i + 1}`);
+      dot.addEventListener("click", () => goTo(i));
+      dotsContainer.appendChild(dot);
+    }
+    const dots = dotsContainer.children;
+
+    // Mover el carrusel
+    function change(dir) {
+      index = (index + dir + total) % total; // vuelta circular
+
+
+
+
 document.addEventListener('DOMContentLoaded', function () {
 	const form = document.getElementById('pedidoForm');
 	if (!form) return;
