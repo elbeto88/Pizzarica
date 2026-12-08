@@ -1,29 +1,44 @@
-
-//caseusel
-
-
-const track = document.getElementById("track");
-    const total = track.children.length;
-    let index = 0;
-
-    // Generar los puntitos indicadores
-    const dotsContainer = document.getElementById("dots");
-    for (let i = 0; i < total; i++) {
-      const dot = document.createElement("button");
-      dot.setAttribute("aria-label", `Ir a la imagen ${i + 1}`);
-      dot.addEventListener("click", () => goTo(i));
-      dotsContainer.appendChild(dot);
-    }
-    const dots = dotsContainer.children;
-
-    // Mover el carrusel
-    function change(dir) {
-      index = (index + dir + total) % total; // vuelta circular
-
-
-
-
 document.addEventListener('DOMContentLoaded', function () {
+
+	/* =========================================================
+	   CARRUSEL
+	   ========================================================= */
+	const track = document.getElementById('track');
+	const dotsContainer = document.getElementById('dots');
+
+	if (track && dotsContainer) {
+		const slides = Array.from(track.children);
+		const total = slides.length;
+		let index = 0;
+
+		slides.forEach(function (_, i) {
+			const dot = document.createElement('button');
+			dot.type = 'button';
+			dot.className = 'dot';
+			dot.setAttribute('aria-label', 'Ir a la imagen ' + (i + 1));
+			dot.addEventListener('click', function () { goTo(i); });
+			dotsContainer.appendChild(dot);
+		});
+
+		const dots = Array.from(dotsContainer.children);
+
+		function goTo(i) {
+			index = ((i % total) + total) % total;
+			track.style.transform = 'translateX(-' + (index * 100) + '%)';
+			dots.forEach(function (d, j) {
+				d.classList.toggle('active', j === index);
+			});
+		}
+
+		window.change = function (dir) { goTo(index + dir); };
+		window.goTo = goTo;
+
+		goTo(0);
+	}
+
+	/* =========================================================
+	   FORMULARIO
+	   ========================================================= */
 	const form = document.getElementById('pedidoForm');
 	if (!form) return;
 
